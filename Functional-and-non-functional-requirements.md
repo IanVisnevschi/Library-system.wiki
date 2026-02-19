@@ -6,6 +6,7 @@
 4. Manage book, add and remove book (librarian)
 5. Book status, available/unavailable 
 6. Manage borrowing limit(Administrator)
+7. Log in system.
 
 **# Non functional requirements**
 1. The system should be reliable and prevent invalid actions such as borrowing unavailable books.
