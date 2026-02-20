@@ -29,6 +29,37 @@ Class User
   print "Email" + email
  end function
 
-End Class User 
+End Class User
 
 
+Class Member inherits from Class User
+
+ private variable:
+  borrowedBooks : integer 
+  
+
+ constructor Member(userId, userName, userEmail)
+  call User constructer with userId, userName, userEmail
+  borrowedBooks = 0
+ End constructor 
+
+ function borrowBook
+  borrowedBooks +=1
+  print name + "borrowed a book. total borrowed:" + borrowedBooks
+ End function
+
+ function returnBook
+  if borrowedBooks > 0 then
+   borrowedBooks -=1
+   print name + "returned a book. total borrowed: " + borrowedBooks
+  else
+   print name + "has no books to return"
+  end if
+ End function
+
+ function displayInfo
+  call displayInfo from User class
+  print "Borrowed Books:" + borrowedBooks
+ End function
+
+End Class
