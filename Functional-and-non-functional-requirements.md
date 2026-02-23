@@ -8,12 +8,16 @@
 6. Admins should be able to manage borrowing limit(Administrator)
 7. There should be a log in system which lets the user log in as either librarian, member or admin.
 8. Members should be able to reserve books.
-
+9. The system should automatically update the status of a book if it has been borrowed or returned
+10. the system should allow the user to view a list of all the currently available books.
+11. A member should not be allowed to borrow more than 5 books at once.
+12. The librarians should be able to generate reports such as a list of overdue books.
+13. Members should receive notifications when they get close to the book return date.
+14. Administrator should be able to set library rules such as borrowing limits.
 
 **# Non functional requirements**
 
 1. The system should be reliable and prevent invalid actions such as borrowing unavailable books.
 2. the system should use Object oriented programming.
-3. a member should not be allowed to borrow more than 5 books at once.
-4. the system should provide a simple and clear user interface.
-5. the system should process operations such as borrowing and returning quickly.
+3. the system should provide a simple and clear user interface.
+4. the system should process operations such as borrowing and returning quickly.
