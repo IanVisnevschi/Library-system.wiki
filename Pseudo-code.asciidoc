@@ -16,6 +16,19 @@ Class User
  end function
 
  function getName
+
+Class Book
+
+ PRIVATE:
+  bookID: integer
+  title : string
+  author : string
+  status : string
+  
+ PUBLIC:
+  CONSTRUCTOR Book(id, t, a)
+   SE
+  
   return name
  end function
 
