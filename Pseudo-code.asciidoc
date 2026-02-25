@@ -15,20 +15,7 @@ Class User
   return id
  end function
 
- function getName
-
-Class Book
-
- PRIVATE:
-  bookID: integer
-  title : string
-  author : string
-  status : string
-  
- PUBLIC:
-  CONSTRUCTOR Book(id, t, a)
-   SE
-  
+ function getName  
   return name
  end function
 
@@ -76,3 +63,42 @@ Class Member inherits from Class User
  End function
 
 End Class
+
+Class Book
+
+ PRIVATE:
+  bookID: integer
+  title : string
+  author : string
+  status : string
+  
+ PUBLIC:
+  CONSTRUCTOR Book(id, t, a)
+   bookId = id
+   title = t
+   author = a
+   status = "Available"
+  END CONSTRUCTOR
+ 
+ FUNCTION getBookId()
+  Return bookId
+ END FUNCTION
+
+ FUNCTION getTitle()
+  Return title
+ END FUNCTION
+
+ FUNCTION getAuthor()
+  Return author
+ END FUNCTION
+ 
+ FUNCTION getStatus()
+  Return status
+ END FUNCTION
+
+ FUNCTION setStatus()
+  staus = newStatus
+ END Function
+
+END CLASS
+
