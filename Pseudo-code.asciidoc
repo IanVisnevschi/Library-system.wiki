@@ -102,3 +102,34 @@ Class Book
 
 END CLASS
 
+Class Librarian inherits User
+
+ Constructor(UserId, usewrName, userEmail)
+  Call User constructor with userId, userName, userEmail
+
+ FUNCTION addBook(books)
+  ask user to enter Book ID
+  ask user to enter Book title
+  ask user to enter Author name
+  Create new Book with ID, Title, Author
+  Add Book to book list
+  Print "Book added successfully"
+ END FUNCTION
+
+ FUNCTION removeBook(books)
+  Ask user to enter Book ID to remove
+  For each book in books 
+   if book.id = entered ID
+    remove book from books
+    Print "Book removed"
+    Return
+  Print "Book not found"
+ END FUNCTION
+
+ FUNCTION displayInfo()
+  call User.displayInfo()
+  Print "Role: Librarian"
+ END FUNCTION
+
+END CLASS
+
