@@ -133,3 +133,27 @@ Class Librarian inherits User
 
 END CLASS
 
+Class Administrator inherits from User
+ Private:
+  borrowingLimit : integer
+  
+ Constructor(userID, userName, userEmail)
+  Call User constructor
+  borrowingLimit = 5
+  
+ FUNCTION setBorrowingLimit()
+  ask user to enter new limit
+  Set borrowingLimit to new value
+  print "new borrowing limit set to", borrowingLimit
+ END FUNCTION
+
+ FUNCTION getBorrowingLimit()
+  Return borrowingLimit
+ END FUNCTION
+
+ FUNCTION displayInfo()
+  Call User.displayInfo()
+  print "Role: Administrator"
+  print current borrowing limit
+
+END CLASS
