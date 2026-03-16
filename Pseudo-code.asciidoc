@@ -1,159 +1,293 @@
 Class User
 
- private variables:
-  id : integer
-  name: string
-  email: string
- 
- constructor User(userId, userName, userEmail)
-  id = userID
-  name = userName
-  email = userEmail
- end constructor 
- 
- function getId
-  return id
- end function
+PRIVATE
+id : integer
+name : string
+email : string
 
- function getName  
-  return name
- end function
+CONSTRUCTOR User(userId, userName, userEmail)
+ id = userId
+ name = userName
+ email = userEmail
+END CONSTRUCTOR
 
- function getEmail
-  return email
- end function
+FUNCTION getId
+ return id
+END FUNCTION
 
- function displayInfo
-  print "User ID" + id
-  print "Name" + name
-  print "Email" + email
- end function
+FUNCTION displayInfo
+ print "ID: " + id
+ print "Name: " + name
+ print "Email: " + email
+END FUNCTION
 
-End Class User
-
-
-Class Member inherits from Class User
-
- private variable:
-  borrowedBooks : integer 
-  
-
- constructor Member(userId, userName, userEmail)
-  call User constructer with userId, userName, userEmail
-  borrowedBooks = 0
- End constructor 
-
- function borrowBook
-  borrowedBooks +=1
-  print name + "borrowed a book. total borrowed:" + borrowedBooks
- End function
-
- function returnBook
-  if borrowedBooks > 0 then
-   borrowedBooks -=1
-   print name + "returned a book. total borrowed: " + borrowedBooks
-  else
-   print name + "has no books to return"
-  end if
- End function
-
- function displayInfo
-  call displayInfo from User class
-  print "Borrowed Books:" + borrowedBooks
- End function
-
-End Class
+END CLASS
 
 Class Book
 
- PRIVATE:
-  bookID: integer
-  title : string
-  author : string
-  status : string
-  
- PUBLIC:
-  CONSTRUCTOR Book(id, t, a)
-   bookId = id
-   title = t
-   author = a
-   status = "Available"
-  END CONSTRUCTOR
- 
- FUNCTION getBookId()
-  Return bookId
- END FUNCTION
+PRIVATE
+bookId : integer
+title : string
+author : string
+status : string
+borrowedDay : integer
+reservedDay : integer
 
- FUNCTION getTitle()
-  Return title
- END FUNCTION
+CONSTRUCTOR Book(id, t, a)
+ bookId = id
+ title = t
+ author = a
+ status = "Available"
+ borrowedDay = -1
+ reservedDay = -1
+END CONSTRUCTOR
 
- FUNCTION getAuthor()
-  Return author
- END FUNCTION
- 
- FUNCTION getStatus()
-  Return status
- END FUNCTION
+FUNCTION getBookId
+ return bookId
+END FUNCTION
 
- FUNCTION setStatus()
-  staus = newStatus
- END Function
+FUNCTION getTitle
+ return title
+END FUNCTION
+
+FUNCTION getAuthor
+ return author
+END FUNCTION
+
+FUNCTION getStatus
+ return status
+END FUNCTION
+
+FUNCTION getBorrowedDay
+ return borrowedDay
+END FUNCTION
+
+FUNCTION getReservedDay
+ return reservedDay
+END FUNCTION
+
+FUNCTION setStatus(newStatus)
+ status = newStatus
+END FUNCTION
+
+FUNCTION setBorrowedDay(day)
+ borrowedDay = day
+END FUNCTION
+
+FUNCTION setReservedDay(day)
+ reservedDay = day
+END FUNCTION
+
+FUNCTION displayBook
+ print bookId, title, author, status
+END FUNCTION
+
+END CLASS
+
+Class Member inherits User
+
+PRIVATE
+borrowedCount : integer
+
+CONSTRUCTOR Member(userId, userName, userEmail)
+ call User constructor
+ borrowedCount = 0
+END CONSTRUCTOR
+
+FUNCTION searchBook(books)
+ ask user for title
+ for each book in books
+  if book title matches
+   display book
+   return
+ print "Book not found"
+END FUNCTION
+
+FUNCTION borrowBook(books, limit)
+ if borrowedCount >= limit
+  print "Borrowing limit reached"
+  return
+
+ ask user for book ID
+
+ for each book in books
+  if book id matches AND status = "Available"
+   set book status = "Borrowed"
+   set borrowedDay = currentDay
+   borrowedCount = borrowedCount + 1
+   print "Book borrowed"
+   print remaining books allowed
+   return
+
+ print "Book not available"
+END FUNCTION
+
+FUNCTION returnBook(books)
+ ask user for book ID
+
+ for each book in books
+  if book id matches AND status = "Borrowed"
+   set status = "Available"
+   borrowedCount = borrowedCount - 1
+   print "Book returned"
+   return
+
+ print "Book not found"
+END FUNCTION
+
+FUNCTION reserveBook(books)
+ ask user for book ID
+
+ for each book in books
+  if book id matches AND status = "Available"
+   set status = "Reserved"
+   set reservedDay = currentDay
+   print "Book reserved"
+   return
+
+ print "Book not available"
+END FUNCTION
+
+FUNCTION checkNotifications(books)
+ for each book in books
+  if book status = "Borrowed"
+   if currentDay − borrowedDay >= 6
+    print reminder message
+END FUNCTION
 
 END CLASS
 
 Class Librarian inherits User
 
- Constructor(UserId, usewrName, userEmail)
-  Call User constructor with userId, userName, userEmail
+CONSTRUCTOR Librarian(userId, userName, userEmail)
+ call User constructor
+END CONSTRUCTOR
 
- FUNCTION addBook(books)
-  ask user to enter Book ID
-  ask user to enter Book title
-  ask user to enter Author name
-  Create new Book with ID, Title, Author
-  Add Book to book list
-  Print "Book added successfully"
- END FUNCTION
+FUNCTION addBook(books)
+ ask user for book ID
+ ask user for title
+ ask user for author
 
- FUNCTION removeBook(books)
-  Ask user to enter Book ID to remove
-  For each book in books 
-   if book.id = entered ID
-    remove book from books
-    Print "Book removed"
-    Return
-  Print "Book not found"
- END FUNCTION
+ create new Book
 
- FUNCTION displayInfo()
-  call User.displayInfo()
-  Print "Role: Librarian"
- END FUNCTION
+ add book to list
+
+ print "Book added successfully"
+END FUNCTION
+
+FUNCTION removeBook(books)
+ ask user for book ID
+
+ for each book in books
+  if book id matches
+   remove book from list
+   print "Book removed"
+   return
+
+ print "Book not found"
+END FUNCTION
+
+FUNCTION overdueReport(books)
+ print "Overdue Books"
+
+ for each book in books
+  if status = "Borrowed"
+   if currentDay − borrowedDay > 7
+    display book
+END FUNCTION
+
+END CLASS
+
+Class Administrator inherits User
+
+PRIVATE
+borrowingLimit : integer
+
+CONSTRUCTOR Administrator(userId, userName, userEmail)
+ call User constructor
+ borrowingLimit = 5
+END CONSTRUCTOR
+
+FUNCTION setBorrowingLimit
+ ask user for new limit
+ borrowingLimit = new limit
+END FUNCTION
+
+FUNCTION getLimit
+ return borrowingLimit
+END FUNCTION
 
 END CLASS
 
-Class Administrator inherits from User
- Private:
-  borrowingLimit : integer
-  
- Constructor(userID, userName, userEmail)
-  Call User constructor
-  borrowingLimit = 5
-  
- FUNCTION setBorrowingLimit()
-  ask user to enter new limit
-  Set borrowingLimit to new value
-  print "new borrowing limit set to", borrowingLimit
- END FUNCTION
+Global Functions
 
- FUNCTION getBorrowingLimit()
-  Return borrowingLimit
- END FUNCTION
+FUNCTION showAvailableBooks(books)
+ print "Available Books"
 
- FUNCTION displayInfo()
-  Call User.displayInfo()
-  print "Role: Administrator"
-  print current borrowing limit
+ for each book in books
+  if status = "Available"
+   display book
+END FUNCTION
 
-END CLASS
+FUNCTION updateReservations(books)
+
+for each book in books
+ if status = "Reserved"
+  if currentDay − reservedDay > 3
+   set status = "Available"
+   print "Reservation expired"
+
+END FUNCTION
+
+Main Program
+
+Create Member
+Create Librarian
+Create Administrator
+
+Create list of books
+
+WHILE program running
+
+ Display login menu
+
+ User chooses role
+
+ User enters ID
+
+ IF Member login correct
+
+  REPEAT
+   increase currentDay
+   update reservations
+   check notifications
+
+   show member menu
+
+   search book
+   borrow book
+   return book
+   reserve book
+   view available books
+
+  UNTIL logout
+
+ IF Librarian login correct
+
+  REPEAT
+   show librarian menu
+
+   add book
+   remove book
+   generate overdue report
+
+  UNTIL logout
+
+ IF Admin login correct
+
+  REPEAT
+   set borrowing limit
+
+  UNTIL logout
+
+END WHILE
